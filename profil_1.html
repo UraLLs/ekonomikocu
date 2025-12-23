@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehmet Ekonomist - Ekonomikocu.net</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --secondary: #8b5cf6;
+            --accent: #f59e0b;
+            --accent-orange: #f97316;
+            --green: #10b981;
+            --red: #ef4444;
+            --dark: #0f172a;
+            --dark-2: #1e293b;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-100);
+            color: var(--gray-900);
+            line-height: 1.6;
+        }
+
+        /* ==================== TICKER ==================== */
+        .ticker {
+            background: linear-gradient(90deg, var(--dark) 0%, var(--dark-2) 50%, var(--dark) 100%);
+            color: white;
+            padding: 0.625rem 0;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .ticker-wrap {
+            display: flex;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-wrap:hover { animation-play-state: paused; }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 2rem;
+            white-space: nowrap;
+            font-size: 0.875rem;
+        }
+
+        .ticker-name {
+            color: var(--gray-400);
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+        }
+
+        .ticker-value { font-weight: 700; color: white; }
+
+        .ticker-change {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+        }
+
+        .ticker-change.up { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+        .ticker-change.down { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo-eko { color: var(--primary-dark); }
+        .logo-net { color: var(--accent); }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--secondary), #ec4899);
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover { color: var(--primary); background: var(--gray-100); }
+        .nav-link svg { width: 18px; height: 18px; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gray-100);
+            border-radius: 100px;
+            color: var(--gray-400);
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-box:hover { background: var(--gray-200); }
+
+        .search-box kbd {
+            background: white;
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gray-100);
+            color: var(--gray-600);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .icon-btn:hover { background: var(--gray-200); color: var(--gray-900); }
+
+        .icon-btn .badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            width: 18px;
+            height: 18px;
+            background: var(--red);
+            color: white;
+            font-size: 0.625rem;
+            font-weight: 700;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem 1.25rem;
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        /* ==================== PROFILE HEADER ==================== */
+        .profile-header {
+            background: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-cover {
+            height: 200px;
+            background: linear-gradient(135deg, #0a1628 0%, #1a365d 50%, #312e81 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.3) 0%, transparent 50%);
+        }
+
+        .profile-cover-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .profile-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            position: relative;
+        }
+
+        .profile-info-section {
+            display: flex;
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .profile-avatar-wrapper {
+            margin-top: -60px;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: 5px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .profile-online {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            background: var(--green);
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .profile-details {
+            flex: 1;
+            padding-top: 1rem;
+        }
+
+        .profile-name-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .profile-verified {
+            color: var(--primary);
+            font-size: 1.25rem;
+        }
+
+        .profile-badge {
+            padding: 0.25rem 0.625rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .profile-badge.expert {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(249, 115, 22, 0.1));
+            color: var(--accent);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .profile-badge.top {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            color: var(--secondary);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .profile-handle {
+            font-size: 1rem;
+            color: var(--gray-500);
+            margin-bottom: 0.75rem;
+        }
+
+        .profile-bio {
+            font-size: 0.95rem;
+            color: var(--gray-600);
+            margin-bottom: 1rem;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .profile-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .profile-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-size: 0.85rem;
+            color: var(--gray-500);
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .profile-stat-label {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            align-items: flex-end;
+        }
+
+        .profile-action-row {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-follow {
+            padding: 0.75rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-follow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--gray-200);
+            background: white;
+            color: var(--gray-600);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.125rem;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        /* Profile Tabs */
+        .profile-tabs {
+            display: flex;
+            gap: 0.25rem;
+            padding: 1rem 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .profile-tab {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            background: transparent;
+            border: none;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .profile-tab:hover {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .profile-tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .profile-tab .count {
+            padding: 0.125rem 0.5rem;
+            background: rgba(255,255,255,0.2);
+            border-radius: 100px;
+            font-size: 0.75rem;
+        }
+
+        .profile-tab:not(.active) .count {
+            background: var(--gray-200);
+            color: var(--gray-500);
+        }
+
+        /* ==================== MAIN CONTENT ==================== */
+        .main-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem 2rem;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 1.5rem;
+        }
+
+        /* Post Cards */
+        .posts-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .post-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .post-user-info { flex: 1; }
+
+        .post-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+        }
+
+        .post-verified { color: var(--primary); font-size: 0.875rem; }
+
+        .post-meta {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+
+        .post-time {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+        }
+
+        .post-menu {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: var(--gray-400);
+            cursor: pointer;
+        }
+
+        .post-menu:hover { background: var(--gray-100); color: var(--gray-600); }
+
+        .post-content {
+            font-size: 0.95rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+        }
+
+        .post-content .ticker-tag {
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .post-content .hashtag {
+            color: var(--secondary);
+            cursor: pointer;
+        }
+
+        .post-asset {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .post-asset-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .post-asset-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .post-asset-icon.btc { background: linear-gradient(135deg, #f7931a, #ffb84d); color: white; }
+        .post-asset-icon.bist { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+
+        .post-asset-name { font-weight: 600; font-size: 0.95rem; color: var(--gray-900); }
+        .post-asset-pair { font-size: 0.75rem; color: var(--gray-400); }
+
+        .post-asset-right { text-align: right; }
+        .post-asset-price { font-weight: 700; font-size: 1.125rem; color: var(--gray-900); }
+        .post-asset-change { font-size: 0.8rem; font-weight: 600; }
+        .post-asset-change.up { color: var(--green); }
+        .post-asset-change.down { color: var(--red); }
+
+        .post-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--gray-100);
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.875rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--gray-500);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .post-action:hover { background: var(--gray-100); color: var(--gray-700); }
+        .post-action.liked { color: #ec4899; background: rgba(236, 72, 153, 0.1); }
+
+        /* Sidebar */
+        .profile-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Performance Card */
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .perf-item {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .perf-value {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .perf-value.green { color: var(--green); }
+        .perf-value.blue { color: var(--primary); }
+
+        .perf-label {
+            font-size: 0.75rem;
+            color: var(--gray-500);
+            margin-top: 0.25rem;
+        }
+
+        /* Badges */
+        .badges-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            background: var(--gray-50);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--gray-700);
+        }
+
+        .badge-item .icon {
+            font-size: 1rem;
+        }
+
+        /* Portfolio Mini */
+        .portfolio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .portfolio-item:last-child { border-bottom: none; }
+
+        .portfolio-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .portfolio-icon.btc { background: linear-gradient(135deg, #f7931a, #ffb84d); color: white; }
+        .portfolio-icon.eth { background: linear-gradient(135deg, #627eea, #8b5cf6); color: white; }
+        .portfolio-icon.bist { background: linear-gradient(135deg, #ef4444, #dc2626); color: white; }
+        .portfolio-icon.gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; }
+
+        .portfolio-info { flex: 1; }
+        .portfolio-name { font-weight: 600; font-size: 0.85rem; color: var(--gray-900); }
+        .portfolio-amount { font-size: 0.75rem; color: var(--gray-400); }
+
+        .portfolio-value { text-align: right; }
+        .portfolio-price { font-weight: 600; font-size: 0.85rem; color: var(--gray-900); }
+        .portfolio-change { font-size: 0.75rem; font-weight: 600; }
+        .portfolio-change.up { color: var(--green); }
+        .portfolio-change.down { color: var(--red); }
+
+        /* Similar Users */
+        .similar-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .similar-user:last-child { border-bottom: none; }
+
+        .similar-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .similar-info { flex: 1; }
+
+        .similar-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--gray-900);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .similar-handle { font-size: 0.75rem; color: var(--gray-400); }
+
+        .similar-follow {
+            padding: 0.375rem 0.75rem;
+            border-radius: 100px;
+            border: 1px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .similar-follow:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 1.5rem 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand { max-width: 300px; }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-desc {
+            color: var(--gray-400);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--gray-800);
+            color: var(--gray-400);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .social-btn:hover { background: var(--primary); color: white; }
+
+        .footer-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: white; }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-800);
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.875rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1200px) {
+            .profile-layout { grid-template-columns: 1fr; }
+            .profile-sidebar { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav { display: none; }
+
+            .profile-info-section {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .profile-avatar-wrapper { margin-top: -50px; }
+
+            .profile-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+
+            .profile-details { padding-top: 0; }
+
+            .profile-name-row {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .profile-name { font-size: 1.5rem; }
+
+            .profile-meta { justify-content: center; }
+            .profile-stats { justify-content: center; }
+
+            .profile-actions {
+                align-items: center;
+                width: 100%;
+            }
+
+            .profile-tabs {
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
+            }
+
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- TICKER -->
+    <div class="ticker">
+        <div class="ticker-wrap">
+            <div class="ticker-item">
+                <span class="ticker-name">BIST 100</span>
+                <span class="ticker-value">10,574</span>
+                <span class="ticker-change up">+0.80%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">USD/TRY</span>
+                <span class="ticker-value">34.52</span>
+                <span class="ticker-change up">+0.12%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">EUR/TRY</span>
+                <span class="ticker-value">37.85</span>
+                <span class="ticker-change up">+0.08%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Altın/gr</span>
+                <span class="ticker-value">₺2,845</span>
+                <span class="ticker-change down">-0.42%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Bitcoin</span>
+                <span class="ticker-value">$97,450</span>
+                <span class="ticker-change up">+2.15%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Ethereum</span>
+                <span class="ticker-value">$3,602</span>
+                <span class="ticker-change down">-0.06%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">BIST 100</span>
+                <span class="ticker-value">10,574</span>
+                <span class="ticker-change up">+0.80%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">USD/TRY</span>
+                <span class="ticker-value">34.52</span>
+                <span class="ticker-change up">+0.12%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">EUR/TRY</span>
+                <span class="ticker-value">37.85</span>
+                <span class="ticker-change up">+0.08%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Altın/gr</span>
+                <span class="ticker-value">₺2,845</span>
+                <span class="ticker-change down">-0.42%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Bitcoin</span>
+                <span class="ticker-value">$97,450</span>
+                <span class="ticker-change up">+2.15%</span>
+            </div>
+            <div class="ticker-item">
+                <span class="ticker-name">Ethereum</span>
+                <span class="ticker-value">$3,602</span>
+                <span class="ticker-change down">-0.06%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="ekonomikocu-faz1.html" class="logo">
+                <span class="logo-eko">Ekonomikocu</span><span class="logo-net">.net</span>
+                <span class="logo-badge">BETA</span>
+            </a>
+
+            <nav class="nav">
+                <a href="piyasalar.html" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" /></svg>
+                    Piyasalar
+                </a>
+                <a href="canli-tv.html" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                    Canlı TV
+                </a>
+                <a href="sosyal.html" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                    Sosyal
+                </a>
+                <a href="egitim.html" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+                    Eğitim
+                </a>
+                <a href="araclar.html" class="nav-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                    Araçlar
+                </a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+                    Ara...
+                    <kbd>⌘K</kbd>
+                </div>
+                <button class="icon-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                    <span class="badge">3</span>
+                </button>
+                <button class="btn btn-primary">Giriş Yap</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- PROFILE HEADER -->
+    <section class="profile-header">
+        <div class="profile-cover">
+            <div class="profile-cover-pattern"></div>
+        </div>
+        <div class="profile-main">
+            <div class="profile-info-section">
+                <div class="profile-avatar-wrapper">
+                    <div class="profile-avatar">ME</div>
+                    <div class="profile-online"></div>
+                </div>
+                <div class="profile-details">
+                    <div class="profile-name-row">
+                        <h1 class="profile-name">Mehmet Ekonomist</h1>
+                        <span class="profile-verified">✓</span>
+                        <span class="profile-badge expert">Uzman Analist</span>
+                        <span class="profile-badge top">Top 10</span>
+                    </div>
+                    <p class="profile-handle">@mehmetekon</p>
+                    <p class="profile-bio">
+                        15+ yıllık borsa deneyimi | BIST ve kripto analisti | Teknik & temel analiz | 
+                        Yatırım tavsiyesi değildir, eğitim amaçlıdır 📊
+                    </p>
+                    <div class="profile-meta">
+                        <span class="profile-meta-item">📍 İstanbul, Türkiye</span>
+                        <span class="profile-meta-item">🔗 mehmetekonomist.com</span>
+                        <span class="profile-meta-item">📅 Ocak 2023'ten beri üye</span>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">24.5K</div>
+                            <div class="profile-stat-label">Takipçi</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">892</div>
+                            <div class="profile-stat-label">Takip</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">1,247</div>
+                            <div class="profile-stat-label">Paylaşım</div>
+                        </div>
+                        <div class="profile-stat">
+                            <div class="profile-stat-value">156K</div>
+                            <div class="profile-stat-label">Beğeni</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn-follow">+ Takip Et</button>
+                    <div class="profile-action-row">
+                        <button class="btn-icon" title="Mesaj Gönder">💬</button>
+                        <button class="btn-icon" title="Bildirim Aç">🔔</button>
+                        <button class="btn-icon" title="Paylaş">↗️</button>
+                        <button class="btn-icon" title="Daha Fazla">⋯</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="profile-tabs">
+            <button class="profile-tab active">
+                📝 Paylaşımlar <span class="count">1,247</span>
+            </button>
+            <button class="profile-tab">
+                📊 Portföy
+            </button>
+            <button class="profile-tab">
+                💬 Yanıtlar <span class="count">892</span>
+            </button>
+            <button class="profile-tab">
+                🏆 Başarılar <span class="count">24</span>
+            </button>
+            <button class="profile-tab">
+                ❤️ Beğenilenler
+            </button>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="profile-layout">
+            <!-- Posts -->
+            <div class="posts-section">
+                <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">ME</div>
+                        <div class="post-user-info">
+                            <div class="post-name">
+                                Mehmet Ekonomist
+                                <span class="post-verified">✓</span>
+                            </div>
+                            <div class="post-meta">@mehmetekon · Borsa Analisti</div>
+                        </div>
+                        <span class="post-time">5dk</span>
+                        <button class="post-menu">⋯</button>
+                    </div>
+                    <div class="post-content">
+                        <span class="ticker-tag">$BTC</span> 100.000$ psikolojik direncine dayandı! 🚀 Kurumsal alımlar devam ediyor, ETF girişleri bu hafta $2.4B'yi aştı. 
+                        
+                        Kısa vadede kar realizasyonu gelebilir ama orta-uzun vade görünüm oldukça pozitif. <span class="hashtag">#Bitcoin</span> <span class="hashtag">#Kripto</span>
+                    </div>
+                    <div class="post-asset">
+                        <div class="post-asset-left">
+                            <div class="post-asset-icon btc">₿</div>
+                            <div>
+                                <div class="post-asset-name">Bitcoin</div>
+                                <div class="post-asset-pair">BTC/USDT</div>
+                            </div>
+                        </div>
+                        <div class="post-asset-right">
+                            <div class="post-asset-price">$97,450</div>
+                            <div class="post-asset-change up">+2.15%</div>
+                        </div>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action liked">❤️ 284</button>
+                        <button class="post-action">💬 56</button>
+                        <button class="post-action">🔄 34</button>
+                        <button class="post-action">🔖</button>
+                        <button class="post-action">↗️</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">ME</div>
+                        <div class="post-user-info">
+                            <div class="post-name">
+                                Mehmet Ekonomist
+                                <span class="post-verified">✓</span>
+                            </div>
+                            <div class="post-meta">@mehmetekon · Borsa Analisti</div>
+                        </div>
+                        <span class="post-time">2sa</span>
+                        <button class="post-menu">⋯</button>
+                    </div>
+                    <div class="post-content">
+                        📊 Haftalık BIST analizi:
+
+                        <span class="ticker-tag">$GARAN</span> 10500 destek, 10800 direnç
+                        <span class="ticker-tag">$THYAO</span> yükseliş trendi devam
+                        <span class="ticker-tag">$AKBNK</span> konsolidasyon bölgesinde
+
+                        Detaylı teknik analiz için profilime bakın! <span class="hashtag">#BIST</span> <span class="hashtag">#Borsa</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action">❤️ 156</button>
+                        <button class="post-action">💬 23</button>
+                        <button class="post-action">🔄 18</button>
+                        <button class="post-action">🔖</button>
+                        <button class="post-action">↗️</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">ME</div>
+                        <div class="post-user-info">
+                            <div class="post-name">
+                                Mehmet Ekonomist
+                                <span class="post-verified">✓</span>
+                            </div>
+                            <div class="post-meta">@mehmetekon · Borsa Analisti</div>
+                        </div>
+                        <span class="post-time">5sa</span>
+                        <button class="post-menu">⋯</button>
+                    </div>
+                    <div class="post-content">
+                        🎓 Yeni eğitim serimiz başladı!
+
+                        "Teknik Analizde İleri Seviye Formasyonlar" kursu artık Ekonomikocu'da. 
+
+                        İçerik:
+                        • Omuz-Baş-Omuz formasyonu
+                        • İkili/Üçlü dip-tepe
+                        • Bayrak ve flama formasyonları
+                        • Wedge (Kama) formasyonları
+
+                        Tamamen ücretsiz! 🆓 <span class="hashtag">#Eğitim</span> <span class="hashtag">#TeknikAnaliz</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action">❤️ 421</button>
+                        <button class="post-action">💬 89</button>
+                        <button class="post-action">🔄 156</button>
+                        <button class="post-action">🔖</button>
+                        <button class="post-action">↗️</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <div class="post-avatar">ME</div>
+                        <div class="post-user-info">
+                            <div class="post-name">
+                                Mehmet Ekonomist
+                                <span class="post-verified">✓</span>
+                            </div>
+                            <div class="post-meta">@mehmetekon · Borsa Analisti</div>
+                        </div>
+                        <span class="post-time">1g</span>
+                        <button class="post-menu">⋯</button>
+                    </div>
+                    <div class="post-content">
+                        TCMB faiz kararı sonrası değerlendirme:
+
+                        ✅ Sıkı para politikası duruşu korunuyor
+                        ✅ Enflasyon beklentileri kontrol altında
+                        ⚠️ Küresel risk iştahı belirsiz
+
+                        TL varlıklar için olumlu görünüm devam ediyor. <span class="hashtag">#TCMB</span> <span class="hashtag">#Faiz</span> <span class="hashtag">#Ekonomi</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="post-action">❤️ 312</button>
+                        <button class="post-action">💬 67</button>
+                        <button class="post-action">🔄 89</button>
+                        <button class="post-action">🔖</button>
+                        <button class="post-action">↗️</button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="profile-sidebar">
+                <!-- Performance -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">📈 Performans</h3>
+                    <div class="performance-grid">
+                        <div class="perf-item">
+                            <div class="perf-value green">+68%</div>
+                            <div class="perf-label">Doğruluk Oranı</div>
+                        </div>
+                        <div class="perf-item">
+                            <div class="perf-value blue">892</div>
+                            <div class="perf-label">Tahmin</div>
+                        </div>
+                        <div class="perf-item">
+                            <div class="perf-value green">+124%</div>
+                            <div class="perf-label">Yıllık Getiri</div>
+                        </div>
+                        <div class="perf-item">
+                            <div class="perf-value blue">#7</div>
+                            <div class="perf-label">Sıralama</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Badges -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">🏆 Rozetler</h3>
+                    <div class="badges-grid">
+                        <div class="badge-item">
+                            <span class="icon">🥇</span>
+                            Top Analist
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon">📊</span>
+                            1K Analiz
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon">👥</span>
+                            10K Takipçi
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon">🎯</span>
+                            %70+ Doğruluk
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon">📚</span>
+                            Eğitimci
+                        </div>
+                        <div class="badge-item">
+                            <span class="icon">⭐</span>
+                            2 Yıl Üye
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Preview -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">💼 Paylaşılan Portföy</h3>
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon btc">₿</div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Bitcoin</div>
+                            <div class="portfolio-amount">0.5 BTC</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-price">$48,725</div>
+                            <div class="portfolio-change up">+2.15%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon eth">Ξ</div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Ethereum</div>
+                            <div class="portfolio-amount">5 ETH</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-price">$18,010</div>
+                            <div class="portfolio-change down">-0.06%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon bist">📊</div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">GARAN</div>
+                            <div class="portfolio-amount">500 adet</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-price">₺52,500</div>
+                            <div class="portfolio-change up">+1.24%</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item">
+                        <div class="portfolio-icon gold">🪙</div>
+                        <div class="portfolio-info">
+                            <div class="portfolio-name">Altın</div>
+                            <div class="portfolio-amount">50 gram</div>
+                        </div>
+                        <div class="portfolio-value">
+                            <div class="portfolio-price">₺142,250</div>
+                            <div class="portfolio-change down">-0.42%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similar Users -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">👥 Benzer Hesaplar</h3>
+                    <div class="similar-user">
+                        <div class="similar-avatar" style="background: linear-gradient(135deg, #10b981, #14b8a6);">AY</div>
+                        <div class="similar-info">
+                            <div class="similar-name">Ayşe Yatırımcı <span style="color: var(--primary);">✓</span></div>
+                            <div class="similar-handle">@ayseyatirim</div>
+                        </div>
+                        <button class="similar-follow">Takip Et</button>
+                    </div>
+                    <div class="similar-user">
+                        <div class="similar-avatar" style="background: linear-gradient(135deg, #f59e0b, #f97316);">CK</div>
+                        <div class="similar-info">
+                            <div class="similar-name">Crypto Koçu</div>
+                            <div class="similar-handle">@cryptokocu</div>
+                        </div>
+                        <button class="similar-follow">Takip Et</button>
+                    </div>
+                    <div class="similar-user">
+                        <div class="similar-avatar" style="background: linear-gradient(135deg, #14b8a6, #06b6d4);">SK</div>
+                        <div class="similar-info">
+                            <div class="similar-name">Selin Kaya <span style="color: var(--primary);">✓</span></div>
+                            <div class="similar-handle">@selinkaya</div>
+                        </div>
+                        <button class="similar-follow">Takip Et</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span style="color: #3b82f6;">Ekonomikocu</span><span style="color: #f59e0b;">.net</span>
+                    </div>
+                    <p class="footer-desc">Türkiye'nin vazgeçilmez finans sosyal ortamı. AI destekli, topluluk odaklı, tamamen ücretsiz.</p>
+                    <div class="footer-social">
+                        <button class="social-btn">𝕏</button>
+                        <button class="social-btn">📷</button>
+                        <button class="social-btn">💬</button>
+                        <button class="social-btn">📺</button>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="footer-title">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Piyasalar</a></li>
+                        <li><a href="#">Canlı TV</a></li>
+                        <li><a href="#">Sosyal Trading</a></li>
+                        <li><a href="#">AI Asistan</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Topluluk</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Forumlar</a></li>
+                        <li><a href="#">Uzmanlar</a></li>
+                        <li><a href="#">Etkinlikler</a></li>
+                        <li><a href="#">Araçlar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Destek</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Yardım Merkezi</a></li>
+                        <li><a href="#">İletişim</a></li>
+                        <li><a href="#">API</a></li>
+                        <li><a href="#">Gizlilik</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Ekonomikocu.net. Tüm hakları saklıdır. Tamamen ücretsiz ve herkese açık.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

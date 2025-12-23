@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haberler - Ekonomikocu.net</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #3b82f6; --primary-dark: #1d4ed8; --secondary: #8b5cf6; --accent: #f59e0b; --accent-orange: #f97316; --green: #10b981; --red: #ef4444; --dark: #0f172a; --dark-2: #1e293b; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b; --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b; --gray-900: #0f172a; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-100); color: var(--gray-900); line-height: 1.6; }
+        
+        /* TICKER */
+        .ticker { background: linear-gradient(90deg, var(--dark), var(--dark-2), var(--dark)); color: white; padding: 0.5rem 0; overflow: hidden; }
+        .ticker-wrap { display: flex; animation: ticker 40s linear infinite; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .ticker-item { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.5rem; white-space: nowrap; font-size: 0.8rem; border-right: 1px solid rgba(255,255,255,0.1); }
+        .ticker-name { color: var(--gray-400); font-weight: 500; }
+        .ticker-value { font-weight: 700; }
+        .ticker-change { font-size: 0.7rem; font-weight: 600; padding: 0.125rem 0.375rem; border-radius: 4px; }
+        .ticker-change.up { background: rgba(16,185,129,0.2); color: #34d399; }
+        .ticker-change.down { background: rgba(239,68,68,0.2); color: #f87171; }
+
+        /* HEADER */
+        .header { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-inner { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+        .logo-eko { color: var(--primary-dark); }
+        .logo-net { color: var(--accent); }
+        .nav { display: flex; gap: 0.25rem; }
+        .nav-link { padding: 0.5rem 0.875rem; color: var(--gray-600); text-decoration: none; font-size: 0.875rem; font-weight: 500; border-radius: 8px; transition: all 0.2s; }
+        .nav-link:hover { color: var(--primary); background: var(--gray-100); }
+        .nav-link.active { color: var(--primary); background: rgba(59,130,246,0.1); }
+        .header-right { display: flex; align-items: center; gap: 0.75rem; }
+        .search-box { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--gray-100); border-radius: 10px; font-size: 0.875rem; color: var(--gray-400); cursor: pointer; }
+        .btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-outline { background: transparent; border: 1.5px solid var(--gray-300); color: var(--gray-700); }
+
+        /* PAGE HEADER */
+        .page-header { background: linear-gradient(135deg, var(--dark), #1a1a2e, var(--dark-2)); padding: 2rem 1.5rem; }
+        .page-header-inner { max-width: 1400px; margin: 0 auto; }
+        .breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--gray-400); margin-bottom: 1rem; }
+        .breadcrumb a { color: var(--gray-400); text-decoration: none; }
+        .breadcrumb a:hover { color: white; }
+        .page-title { font-size: 2rem; font-weight: 800; color: white; margin-bottom: 0.5rem; }
+        .page-title span { background: linear-gradient(135deg, var(--accent), var(--accent-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .page-subtitle { color: var(--gray-400); font-size: 0.95rem; }
+
+        /* CATEGORY TABS */
+        .category-section { background: white; border-bottom: 1px solid var(--gray-200); position: sticky; top: 60px; z-index: 90; }
+        .category-inner { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; }
+        .category-tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding: 1rem 0; }
+        .category-tab { padding: 0.625rem 1.25rem; border-radius: 10px; font-size: 0.875rem; font-weight: 600; cursor: pointer; border: none; background: var(--gray-100); color: var(--gray-600); white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 0.5rem; }
+        .category-tab:hover { background: var(--gray-200); }
+        .category-tab.active { background: var(--primary); color: white; }
+        .category-tab .count { font-size: 0.7rem; padding: 0.125rem 0.375rem; background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .category-tab.active .count { background: rgba(255,255,255,0.3); }
+
+        /* MAIN LAYOUT */
+        .main-content { max-width: 1400px; margin: 0 auto; padding: 1.5rem; display: grid; grid-template-columns: 1fr 340px; gap: 1.5rem; }
+
+        /* BREAKING NEWS */
+        .breaking-news { background: linear-gradient(135deg, var(--red), #dc2626); border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+        .breaking-badge { background: white; color: var(--red); padding: 0.375rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .breaking-text { color: white; font-weight: 600; flex: 1; }
+        .breaking-time { color: rgba(255,255,255,0.8); font-size: 0.8rem; }
+
+        /* FEATURED NEWS */
+        .featured-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+        .featured-main { position: relative; border-radius: 16px; overflow: hidden; height: 400px; cursor: pointer; }
+        .featured-main img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .featured-main:hover img { transform: scale(1.05); }
+        .featured-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; background: linear-gradient(transparent, rgba(0,0,0,0.9)); }
+        .news-badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem; }
+        .news-badge.borsa { background: var(--primary); color: white; }
+        .news-badge.kripto { background: var(--accent); color: white; }
+        .news-badge.ekonomi { background: var(--green); color: white; }
+        .news-badge.doviz { background: var(--secondary); color: white; }
+        .news-badge.emtia { background: var(--accent-orange); color: white; }
+        .news-badge.dunya { background: var(--gray-600); color: white; }
+        .featured-title { font-size: 1.5rem; font-weight: 700; color: white; line-height: 1.3; margin-bottom: 0.75rem; }
+        .featured-excerpt { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.5; margin-bottom: 0.75rem; }
+        .news-meta { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+        .news-meta-dark { color: var(--gray-500); }
+
+        .featured-side { display: flex; flex-direction: column; gap: 1rem; }
+        .featured-card { position: relative; border-radius: 12px; overflow: hidden; height: calc(50% - 0.5rem); cursor: pointer; }
+        .featured-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .featured-card:hover img { transform: scale(1.05); }
+        .featured-card-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.25rem; background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
+        .featured-card-title { font-size: 1rem; font-weight: 600; color: white; line-height: 1.3; }
+
+        /* NEWS LIST */
+        .news-section-title { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+        .news-list { display: flex; flex-direction: column; gap: 1rem; }
+        .news-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; cursor: pointer; transition: all 0.2s; }
+        .news-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .news-card-image { width: 240px; height: 160px; flex-shrink: 0; overflow: hidden; }
+        .news-card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .news-card:hover .news-card-image img { transform: scale(1.05); }
+        .news-card-content { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+        .news-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+        .news-card-title { font-size: 1.1rem; font-weight: 600; color: var(--gray-800); line-height: 1.4; margin-bottom: 0.5rem; flex: 1; }
+        .news-card-excerpt { font-size: 0.875rem; color: var(--gray-500); line-height: 1.5; margin-bottom: auto; }
+        .news-card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--gray-100); }
+        .news-card-author { display: flex; align-items: center; gap: 0.5rem; }
+        .author-avatar { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: white; }
+        .author-name { font-size: 0.8rem; font-weight: 500; color: var(--gray-700); }
+        .news-card-stats { display: flex; align-items: center; gap: 1rem; font-size: 0.8rem; color: var(--gray-400); }
+
+        /* LOAD MORE */
+        .load-more { text-align: center; margin-top: 2rem; }
+        .load-more-btn { padding: 0.875rem 2rem; background: white; border: 2px solid var(--gray-200); border-radius: 10px; font-size: 0.9rem; font-weight: 600; color: var(--gray-700); cursor: pointer; transition: all 0.2s; }
+        .load-more-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* SIDEBAR */
+        .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+        .sidebar-card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+
+        /* TRENDING */
+        .trending-item { display: flex; gap: 1rem; padding: 0.875rem 0; border-bottom: 1px solid var(--gray-100); cursor: pointer; }
+        .trending-item:last-child { border-bottom: none; }
+        .trending-rank { width: 28px; height: 28px; background: var(--gray-100); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; color: var(--gray-600); flex-shrink: 0; }
+        .trending-rank.top { background: linear-gradient(135deg, var(--accent), var(--accent-orange)); color: white; }
+        .trending-content { flex: 1; }
+        .trending-title { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); line-height: 1.4; margin-bottom: 0.25rem; }
+        .trending-meta { font-size: 0.75rem; color: var(--gray-400); }
+
+        /* MARKET WIDGET */
+        .market-mini { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-100); }
+        .market-mini:last-child { border-bottom: none; }
+        .market-mini-left { display: flex; align-items: center; gap: 0.75rem; }
+        .market-mini-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.75rem; color: white; }
+        .market-mini-icon.bist { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .market-mini-icon.usd { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .market-mini-icon.btc { background: linear-gradient(135deg, #f7931a, #e2761b); }
+        .market-mini-icon.gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .market-mini-name { font-size: 0.8rem; font-weight: 600; color: var(--gray-800); }
+        .market-mini-price { font-size: 0.85rem; font-weight: 700; color: var(--gray-900); }
+        .market-mini-change { font-size: 0.75rem; font-weight: 600; }
+        .market-mini-change.up { color: var(--green); }
+        .market-mini-change.down { color: var(--red); }
+
+        /* NEWSLETTER */
+        .newsletter { background: linear-gradient(135deg, var(--primary), var(--secondary)); border-radius: 16px; padding: 1.5rem; color: white; }
+        .newsletter-title { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .newsletter-desc { font-size: 0.85rem; opacity: 0.9; margin-bottom: 1rem; }
+        .newsletter-form { display: flex; gap: 0.5rem; }
+        .newsletter-input { flex: 1; padding: 0.75rem; border-radius: 8px; border: none; font-size: 0.85rem; }
+        .newsletter-btn { padding: 0.75rem 1rem; background: white; color: var(--primary); border: none; border-radius: 8px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+
+        /* TAGS */
+        .tags-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .tag { padding: 0.375rem 0.75rem; background: var(--gray-100); border-radius: 6px; font-size: 0.8rem; font-weight: 500; color: var(--gray-600); cursor: pointer; transition: all 0.2s; }
+        .tag:hover { background: var(--primary); color: white; }
+
+        /* FOOTER */
+        .footer { background: var(--dark); color: white; padding: 3rem 1.5rem 1.5rem; margin-top: 2rem; }
+        .footer-inner { max-width: 1400px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; margin-bottom: 2rem; }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .footer-desc { color: var(--gray-400); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; }
+        .footer-social { display: flex; gap: 0.75rem; }
+        .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); border: none; color: white; cursor: pointer; }
+        .footer-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.625rem; }
+        .footer-links a { color: var(--gray-400); text-decoration: none; font-size: 0.875rem; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.8rem; color: var(--gray-500); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) { .main-content { grid-template-columns: 1fr; } .sidebar { display: grid; grid-template-columns: repeat(2, 1fr); } .featured-grid { grid-template-columns: 1fr; } .featured-main { height: 300px; } .featured-side { flex-direction: row; } .featured-card { height: 200px; } }
+        @media (max-width: 768px) { .nav { display: none; } .news-card { flex-direction: column; } .news-card-image { width: 100%; height: 180px; } .sidebar { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; text-align: center; } .footer-social { justify-content: center; } .featured-side { flex-direction: column; } .featured-card { height: 180px; } }
+    </style>
+</head>
+<body>
+    <!-- TICKER -->
+    <div class="ticker"><div class="ticker-wrap">
+        <div class="ticker-item"><span class="ticker-name">BIST 100</span><span class="ticker-value">9,847</span><span class="ticker-change up">+1.24%</span></div>
+        <div class="ticker-item"><span class="ticker-name">USD/TRY</span><span class="ticker-value">34.85</span><span class="ticker-change up">+0.18%</span></div>
+        <div class="ticker-item"><span class="ticker-name">EUR/TRY</span><span class="ticker-value">36.78</span><span class="ticker-change down">-0.05%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Altın</span><span class="ticker-value">₺2,987</span><span class="ticker-change up">+0.62%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Bitcoin</span><span class="ticker-value">$101,245</span><span class="ticker-change up">+2.34%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Ethereum</span><span class="ticker-value">$3,892</span><span class="ticker-change up">+1.87%</span></div>
+        <div class="ticker-item"><span class="ticker-name">BIST 100</span><span class="ticker-value">9,847</span><span class="ticker-change up">+1.24%</span></div>
+        <div class="ticker-item"><span class="ticker-name">USD/TRY</span><span class="ticker-value">34.85</span><span class="ticker-change up">+0.18%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Bitcoin</span><span class="ticker-value">$101,245</span><span class="ticker-change up">+2.34%</span></div>
+    </div></div>
+
+    <!-- HEADER -->
+    <header class="header"><div class="header-inner">
+        <a href="#" class="logo"><span class="logo-eko">Ekonomikocu</span><span class="logo-net">.net</span></a>
+        <nav class="nav">
+            <a href="#" class="nav-link">Ana Sayfa</a>
+            <a href="#" class="nav-link">Piyasalar</a>
+            <a href="#" class="nav-link active">Haberler</a>
+            <a href="#" class="nav-link">Kripto</a>
+            <a href="#" class="nav-link">Sosyal</a>
+            <a href="#" class="nav-link">Canlı TV</a>
+            <a href="#" class="nav-link">Araçlar</a>
+        </nav>
+        <div class="header-right">
+            <div class="search-box">🔍 <span>Haber ara...</span></div>
+            <button class="btn btn-outline">Giriş</button>
+            <button class="btn btn-primary">Üye Ol</button>
+        </div>
+    </div></header>
+
+    <!-- PAGE HEADER -->
+    <section class="page-header"><div class="page-header-inner">
+        <div class="breadcrumb"><a href="#">Ana Sayfa</a> <span>/</span> <span>Haberler</span></div>
+        <h1 class="page-title">📰 Finans <span>Haberleri</span></h1>
+        <p class="page-subtitle">Borsa, kripto, döviz ve ekonomi dünyasından son dakika haberler</p>
+    </div></section>
+
+    <!-- CATEGORY TABS -->
+    <section class="category-section"><div class="category-inner">
+        <div class="category-tabs">
+            <button class="category-tab active">🔥 Tümü <span class="count">248</span></button>
+            <button class="category-tab">📈 Borsa <span class="count">67</span></button>
+            <button class="category-tab">🪙 Kripto <span class="count">54</span></button>
+            <button class="category-tab">💱 Döviz <span class="count">32</span></button>
+            <button class="category-tab">🏦 Ekonomi <span class="count">41</span></button>
+            <button class="category-tab">📊 Emtia <span class="count">28</span></button>
+            <button class="category-tab">🌍 Dünya <span class="count">26</span></button>
+            <button class="category-tab">🏢 Şirketler</button>
+            <button class="category-tab">📋 Raporlar</button>
+        </div>
+    </div></section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="news-main">
+            <!-- BREAKING NEWS -->
+            <div class="breaking-news">
+                <span class="breaking-badge">🔴 Son Dakika</span>
+                <span class="breaking-text">Bitcoin tarihi 100.000 dolar seviyesini aştı! Kurumsal yatırımcılardan rekor alım</span>
+                <span class="breaking-time">5 dk önce</span>
+            </div>
+
+            <!-- FEATURED -->
+            <div class="featured-grid">
+                <div class="featured-main">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=500&fit=crop" alt="">
+                    <div class="featured-overlay">
+                        <span class="news-badge kripto">Kripto</span>
+                        <h2 class="featured-title">Bitcoin 100.000 Dolar Rekorunu Kırdı: Kurumsal Yatırımcılar Alıma Devam Ediyor</h2>
+                        <p class="featured-excerpt">Dünyanın en büyük kripto para birimi Bitcoin, uzun süredir beklenen 100.000 dolar seviyesini aşarak tarihi bir rekor kırdı. Kurumsal yatırımcıların ETF'ler aracılığıyla yaptığı alımlar rallinin ana tetikleyicisi oldu.</p>
+                        <div class="news-meta"><span>📅 12 Aralık 2025</span><span>⏱️ 8 dk okuma</span><span>👁️ 24.5K görüntülenme</span></div>
+                    </div>
+                </div>
+                <div class="featured-side">
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&h=250&fit=crop" alt="">
+                        <div class="featured-card-overlay">
+                            <span class="news-badge borsa">Borsa</span>
+                            <h3 class="featured-card-title">BIST 100 Tarihi Zirveyi Test Ediyor: 10.000 Hedefi</h3>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&h=250&fit=crop" alt="">
+                        <div class="featured-card-overlay">
+                            <span class="news-badge ekonomi">Ekonomi</span>
+                            <h3 class="featured-card-title">TCMB 500 Baz Puan Faiz İndirdi: Piyasa Yorumları</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NEWS LIST -->
+            <h2 class="news-section-title">📰 Son Haberler</h2>
+            <div class="news-list">
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge borsa">Borsa</span></div>
+                        <h3 class="news-card-title">Bankacılık Endeksi Güne %2.8 Yükselişle Başladı: GARAN ve AKBNK Lider</h3>
+                        <p class="news-card-excerpt">Bankacılık sektörü, TCMB'nin faiz kararının ardından güçlü bir ralli yaşıyor. Garanti ve Akbank hisseleri endeksi yukarı taşıyan ana güçler oldu.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">MA</div><span class="author-name">Mehmet Aydın</span></div>
+                            <div class="news-card-stats"><span>⏱️ 2 saat önce</span><span>👁️ 8.4K</span><span>💬 124</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge doviz">Döviz</span></div>
+                        <h3 class="news-card-title">Dolar/TL 35 Seviyesini Zorluyor: Analistler Ne Bekliyor?</h3>
+                        <p class="news-card-excerpt">TCMB'nin faiz indirimi sonrası dolar/TL paritesinde hareketlilik arttı. Uzmanlar kısa vadede 35-36 bandında dalgalanma bekliyor.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">ZD</div><span class="author-name">Zeynep Demir</span></div>
+                            <div class="news-card-stats"><span>⏱️ 3 saat önce</span><span>👁️ 12.1K</span><span>💬 256</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge kripto">Kripto</span></div>
+                        <h3 class="news-card-title">Altcoin Sezonu Başlıyor mu? SOL, AVAX ve SUI Rallisi Dikkat Çekiyor</h3>
+                        <p class="news-card-excerpt">Bitcoin'in 100K'yı aşmasının ardından altcoinlerde güçlü hareketler başladı. Solana %24, Avalanche %18 yükseldi.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">AY</div><span class="author-name">Ayşe Yılmaz</span></div>
+                            <div class="news-card-stats"><span>⏱️ 4 saat önce</span><span>👁️ 15.7K</span><span>💬 342</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge ekonomi">Ekonomi</span></div>
+                        <h3 class="news-card-title">Kasım Ayı Enflasyon Verileri Açıklandı: Beklentilerin Altında Kaldı</h3>
+                        <p class="news-card-excerpt">TÜİK'in açıkladığı verilere göre kasım ayı enflasyonu %1.8 olarak gerçekleşti. Yıllık enflasyon %47.1'e geriledi.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">CK</div><span class="author-name">Cem Karaca</span></div>
+                            <div class="news-card-stats"><span>⏱️ 5 saat önce</span><span>👁️ 9.2K</span><span>💬 187</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge borsa">Borsa</span></div>
+                        <h3 class="news-card-title">THYAO Hisseleri Rekor Üstüne Rekor Kırıyor: 350 TL Hedefi</h3>
+                        <p class="news-card-excerpt">Türk Hava Yolları hisseleri yıl başından bu yana %180 değer kazandı. Analistler yıl sonu için 350 TL hedefini işaret ediyor.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">SK</div><span class="author-name">Selim Kozlu</span></div>
+                            <div class="news-card-stats"><span>⏱️ 6 saat önce</span><span>👁️ 11.3K</span><span>💬 298</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge emtia">Emtia</span></div>
+                        <h3 class="news-card-title">Altın Ons Fiyatı $2,700'ü Hedefliyor: Gram Altın ₺3,000 Olur mu?</h3>
+                        <p class="news-card-excerpt">Küresel belirsizlikler ve merkez bankalarının altın alımları fiyatları desteklemeye devam ediyor. Gram altın 3,000 TL'yi test edebilir.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">EA</div><span class="author-name">Elif Aksoy</span></div>
+                            <div class="news-card-stats"><span>⏱️ 7 saat önce</span><span>👁️ 7.8K</span><span>💬 156</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-card-image"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=250&fit=crop" alt=""></div>
+                    <div class="news-card-content">
+                        <div class="news-card-header"><span class="news-badge dunya">Dünya</span></div>
+                        <h3 class="news-card-title">FED Aralık Toplantısı Öncesi Beklentiler: Faiz İndirimi Gelecek mi?</h3>
+                        <p class="news-card-excerpt">ABD Merkez Bankası'nın aralık toplantısı yaklaşırken piyasalar 25 baz puanlık indirimi fiyatlıyor. Powell'ın açıklamaları merakla bekleniyor.</p>
+                        <div class="news-card-footer">
+                            <div class="news-card-author"><div class="author-avatar">BT</div><span class="author-name">Burak Tuncer</span></div>
+                            <div class="news-card-stats"><span>⏱️ 8 saat önce</span><span>👁️ 6.5K</span><span>💬 98</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more">
+                <button class="load-more-btn">Daha Fazla Haber Yükle</button>
+            </div>
+        </div>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <!-- TRENDING -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">🔥 En Çok Okunanlar</h3>
+                <div class="trending-item"><div class="trending-rank top">1</div><div class="trending-content"><div class="trending-title">Bitcoin 100K'yı Aştı: Sırada Ne Var?</div><div class="trending-meta">24.5K okuma • 2 saat önce</div></div></div>
+                <div class="trending-item"><div class="trending-rank top">2</div><div class="trending-content"><div class="trending-title">TCMB Faiz Kararı Piyasaları Nasıl Etkiledi?</div><div class="trending-meta">18.2K okuma • 4 saat önce</div></div></div>
+                <div class="trending-item"><div class="trending-rank top">3</div><div class="trending-content"><div class="trending-title">Altcoin Sezonu Başlıyor mu?</div><div class="trending-meta">15.7K okuma • 5 saat önce</div></div></div>
+                <div class="trending-item"><div class="trending-rank">4</div><div class="trending-content"><div class="trending-title">Dolar/TL Nereye Gidiyor?</div><div class="trending-meta">12.1K okuma • 3 saat önce</div></div></div>
+                <div class="trending-item"><div class="trending-rank">5</div><div class="trending-content"><div class="trending-title">THYAO'da Yükseliş Sürecek mi?</div><div class="trending-meta">11.3K okuma • 6 saat önce</div></div></div>
+            </div>
+
+            <!-- MARKET WIDGET -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📊 Piyasa Özeti</h3>
+                <div class="market-mini"><div class="market-mini-left"><div class="market-mini-icon bist">₺</div><span class="market-mini-name">BIST 100</span></div><div><div class="market-mini-price">9,847</div><span class="market-mini-change up">+1.24%</span></div></div>
+                <div class="market-mini"><div class="market-mini-left"><div class="market-mini-icon usd">$</div><span class="market-mini-name">USD/TRY</span></div><div><div class="market-mini-price">34.85</div><span class="market-mini-change up">+0.18%</span></div></div>
+                <div class="market-mini"><div class="market-mini-left"><div class="market-mini-icon btc">₿</div><span class="market-mini-name">Bitcoin</span></div><div><div class="market-mini-price">$101,245</div><span class="market-mini-change up">+2.34%</span></div></div>
+                <div class="market-mini"><div class="market-mini-left"><div class="market-mini-icon gold">Au</div><span class="market-mini-name">Altın</span></div><div><div class="market-mini-price">₺2,987</div><span class="market-mini-change up">+0.62%</span></div></div>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="newsletter">
+                <h3 class="newsletter-title">📬 Bültenimize Katılın</h3>
+                <p class="newsletter-desc">Günlük piyasa özeti ve önemli haberler e-postanızda</p>
+                <div class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="E-posta adresiniz">
+                    <button class="newsletter-btn">Abone Ol</button>
+                </div>
+            </div>
+
+            <!-- TAGS -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">🏷️ Popüler Etiketler</h3>
+                <div class="tags-cloud">
+                    <span class="tag">#Bitcoin</span>
+                    <span class="tag">#BIST100</span>
+                    <span class="tag">#TCMB</span>
+                    <span class="tag">#Dolar</span>
+                    <span class="tag">#Altın</span>
+                    <span class="tag">#THYAO</span>
+                    <span class="tag">#Ethereum</span>
+                    <span class="tag">#Faiz</span>
+                    <span class="tag">#Enflasyon</span>
+                    <span class="tag">#HalkaArz</span>
+                    <span class="tag">#FED</span>
+                    <span class="tag">#Solana</span>
+                </div>
+            </div>
+
+            <!-- UPCOMING EVENTS -->
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">📅 Yaklaşan Etkinlikler</h3>
+                <div class="trending-item"><div class="trending-rank" style="background:var(--red);color:white;">13</div><div class="trending-content"><div class="trending-title">ABD TÜFE Verisi</div><div class="trending-meta">Bugün 16:30 • Yüksek Etki</div></div></div>
+                <div class="trending-item"><div class="trending-rank" style="background:var(--primary);color:white;">18</div><div class="trending-content"><div class="trending-title">FED Faiz Kararı</div><div class="trending-meta">18 Aralık • Yüksek Etki</div></div></div>
+                <div class="trending-item"><div class="trending-rank" style="background:var(--green);color:white;">20</div><div class="trending-content"><div class="trending-title">TEKNO A.Ş. Halka Arz</div><div class="trending-meta">20 Aralık • Borsa</div></div></div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer"><div class="footer-inner">
+        <div class="footer-grid">
+            <div><div class="footer-logo"><span style="color:var(--primary);">Ekonomikocu</span><span style="color:var(--accent);">.net</span></div><p class="footer-desc">Türkiye'nin en kapsamlı finans sosyal platformu. Piyasaları takip edin, analizleri okuyun, topluluğa katılın.</p><div class="footer-social"><button class="social-btn">𝕏</button><button class="social-btn">in</button><button class="social-btn">▶</button><button class="social-btn">📷</button></div></div>
+            <div><div class="footer-title">Platform</div><ul class="footer-links"><li><a href="#">Piyasalar</a></li><li><a href="#">Haberler</a></li><li><a href="#">Kripto</a></li><li><a href="#">Sosyal</a></li><li><a href="#">Canlı TV</a></li></ul></div>
+            <div><div class="footer-title">Kaynaklar</div><ul class="footer-links"><li><a href="#">Eğitim Merkezi</a></li><li><a href="#">Ekonomi Takvimi</a></li><li><a href="#">Halka Arz Takvimi</a></li><li><a href="#">API</a></li><li><a href="#">Blog</a></li></ul></div>
+            <div><div class="footer-title">Kurumsal</div><ul class="footer-links"><li><a href="#">Hakkımızda</a></li><li><a href="#">Kariyer</a></li><li><a href="#">İletişim</a></li><li><a href="#">Gizlilik</a></li><li><a href="#">KVKK</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 Ekonomikocu.net - Tüm hakları saklıdır. Yatırım tavsiyesi değildir.</p></div>
+    </div></footer>
+</body>
+</html>

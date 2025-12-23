@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekonomikocu.net - Türkiye'nin Finans Sosyal Platformu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #3b82f6; --primary-dark: #1d4ed8; --secondary: #8b5cf6; --accent: #f59e0b; --accent-orange: #f97316; --green: #10b981; --red: #ef4444; --dark: #0f172a; --dark-2: #1e293b; --gray-50: #f8fafc; --gray-100: #f1f5f9; --gray-200: #e2e8f0; --gray-300: #cbd5e1; --gray-400: #94a3b8; --gray-500: #64748b; --gray-600: #475569; --gray-700: #334155; --gray-800: #1e293b; --gray-900: #0f172a; }
+        body { font-family: 'Inter', sans-serif; background: var(--gray-100); color: var(--gray-900); line-height: 1.6; }
+        .ticker { background: linear-gradient(90deg, var(--dark), var(--dark-2), var(--dark)); color: white; padding: 0.5rem 0; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .ticker-wrap { display: flex; animation: ticker 40s linear infinite; }
+        .ticker-wrap:hover { animation-play-state: paused; }
+        @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .ticker-item { display: flex; align-items: center; gap: 0.5rem; padding: 0 1.5rem; white-space: nowrap; font-size: 0.8rem; border-right: 1px solid rgba(255,255,255,0.1); }
+        .ticker-name { color: var(--gray-400); font-weight: 500; }
+        .ticker-value { font-weight: 700; color: white; }
+        .ticker-change { font-size: 0.7rem; font-weight: 600; padding: 0.125rem 0.375rem; border-radius: 4px; }
+        .ticker-change.up { background: rgba(16,185,129,0.2); color: #34d399; }
+        .ticker-change.down { background: rgba(239,68,68,0.2); color: #f87171; }
+        .header { background: white; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        .header-inner { max-width: 1400px; margin: 0 auto; padding: 0 1.5rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+        .logo { display: flex; align-items: center; font-size: 1.5rem; font-weight: 800; text-decoration: none; }
+        .logo-eko { color: var(--primary-dark); }
+        .logo-net { color: var(--accent); }
+        .nav { display: flex; align-items: center; gap: 0.25rem; }
+        .nav-link { padding: 0.5rem 0.875rem; color: var(--gray-600); text-decoration: none; font-size: 0.875rem; font-weight: 500; border-radius: 8px; transition: all 0.2s; }
+        .nav-link:hover { color: var(--primary); background: var(--gray-100); }
+        .nav-link.active { color: var(--primary); background: rgba(59,130,246,0.1); }
+        .header-right { display: flex; align-items: center; gap: 0.75rem; }
+        .search-box { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; background: var(--gray-100); border-radius: 10px; font-size: 0.875rem; color: var(--gray-400); cursor: pointer; }
+        .btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: all 0.2s; border: none; }
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
+        .btn-outline { background: transparent; border: 1.5px solid var(--gray-300); color: var(--gray-700); }
+        .hero-compact { background: linear-gradient(135deg, var(--dark), #1a1a2e, var(--dark-2)); padding: 2rem 1.5rem; position: relative; overflow: hidden; }
+        .hero-compact::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%233b82f6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); opacity: 0.5; }
+        .hero-compact-inner { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+        .hero-title { font-size: 2rem; font-weight: 800; color: white; margin-bottom: 0.5rem; }
+        .hero-title span { background: linear-gradient(135deg, var(--accent), var(--accent-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-subtitle { color: var(--gray-400); font-size: 0.95rem; }
+        .hero-right { display: flex; gap: 1.5rem; }
+        .hero-stat-box { text-align: center; padding: 1rem 1.5rem; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .hero-stat-value { font-size: 1.5rem; font-weight: 800; color: white; }
+        .hero-stat-label { font-size: 0.75rem; color: var(--gray-400); margin-top: 0.25rem; }
+        .section { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
+        .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .section-title { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); display: flex; align-items: center; gap: 0.5rem; }
+        .section-link { font-size: 0.875rem; color: var(--primary); text-decoration: none; font-weight: 500; }
+        .manset-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem; height: 400px; }
+        .manset-main { position: relative; border-radius: 16px; overflow: hidden; cursor: pointer; background: var(--gray-300); }
+        .manset-main img { width: 100%; height: 100%; object-fit: cover; }
+        .manset-main-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 2rem; background: linear-gradient(transparent, rgba(0,0,0,0.9)); }
+        .manset-badge { display: inline-block; padding: 0.25rem 0.75rem; background: var(--red); color: white; font-size: 0.7rem; font-weight: 700; border-radius: 4px; margin-bottom: 0.75rem; text-transform: uppercase; }
+        .manset-badge.kripto { background: var(--accent); }
+        .manset-badge.borsa { background: var(--primary); }
+        .manset-badge.ekonomi { background: var(--green); }
+        .manset-badge.doviz { background: var(--secondary); }
+        .manset-main-title { font-size: 1.5rem; font-weight: 700; color: white; line-height: 1.3; margin-bottom: 0.5rem; }
+        .manset-meta { font-size: 0.8rem; color: rgba(255,255,255,0.7); }
+        .manset-side { display: grid; grid-template-rows: repeat(2, 1fr); gap: 1rem; }
+        .manset-side-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .manset-card { position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; background: var(--gray-300); }
+        .manset-card img { width: 100%; height: 100%; object-fit: cover; }
+        .manset-card-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; background: linear-gradient(transparent, rgba(0,0,0,0.85)); }
+        .manset-card-title { font-size: 0.85rem; font-weight: 600; color: white; line-height: 1.3; }
+        .market-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+        .market-card { background: white; border-radius: 12px; padding: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s; }
+        .market-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .market-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .market-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: white; }
+        .market-icon.bist { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .market-icon.usd { background: linear-gradient(135deg, #22c55e, #16a34a); }
+        .market-icon.eur { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .market-icon.gold { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .market-icon.btc { background: linear-gradient(135deg, #f7931a, #e2761b); }
+        .market-name { font-size: 0.8rem; color: var(--gray-500); }
+        .market-symbol { font-weight: 700; font-size: 0.9rem; color: var(--gray-900); }
+        .market-price { font-size: 1.25rem; font-weight: 700; color: var(--gray-900); margin-bottom: 0.25rem; }
+        .market-change { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 600; }
+        .market-change.up { color: var(--green); }
+        .market-change.down { color: var(--red); }
+        .market-sparkline { height: 30px; margin-top: 0.5rem; }
+        .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .summary-card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .summary-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+        .summary-title { font-size: 0.9rem; font-weight: 700; color: var(--gray-700); display: flex; align-items: center; gap: 0.5rem; }
+        .summary-item { display: flex; align-items: center; justify-content: space-between; padding: 0.625rem 0; border-bottom: 1px solid var(--gray-100); }
+        .summary-item:last-child { border-bottom: none; }
+        .summary-item-left { display: flex; align-items: center; gap: 0.625rem; }
+        .summary-item-rank { width: 20px; height: 20px; background: var(--gray-100); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--gray-500); }
+        .summary-item-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); }
+        .summary-item-change { font-size: 0.8rem; font-weight: 700; }
+        .summary-item-change.up { color: var(--green); }
+        .summary-item-change.down { color: var(--red); }
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .project-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .project-card-header { padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--gray-100); }
+        .project-card-header.crypto { background: linear-gradient(135deg, rgba(247,147,26,0.1), rgba(139,92,246,0.1)); }
+        .project-card-header.ipo { background: linear-gradient(135deg, rgba(59,130,246,0.1), rgba(16,185,129,0.1)); }
+        .project-card-title { font-size: 1rem; font-weight: 700; color: var(--gray-800); display: flex; align-items: center; gap: 0.5rem; }
+        .project-tabs { display: flex; gap: 0.5rem; }
+        .project-tab { padding: 0.375rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--gray-500); }
+        .project-tab.active { background: var(--primary); color: white; }
+        .project-list { padding: 1rem; }
+        .project-item { display: flex; align-items: center; gap: 1rem; padding: 0.875rem; border-radius: 10px; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.2s; }
+        .project-item:hover { background: var(--gray-50); }
+        .project-logo { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; color: white; }
+        .project-info { flex: 1; }
+        .project-name { font-size: 0.9rem; font-weight: 600; color: var(--gray-800); }
+        .project-desc { font-size: 0.75rem; color: var(--gray-500); }
+        .project-status { text-align: right; }
+        .project-date { font-size: 0.75rem; color: var(--gray-500); }
+        .project-badge { display: inline-block; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; margin-top: 0.25rem; }
+        .project-badge.soon { background: rgba(245,158,11,0.15); color: var(--accent); }
+        .project-badge.live { background: rgba(239,68,68,0.15); color: var(--red); }
+        .project-badge.upcoming { background: rgba(59,130,246,0.15); color: var(--primary); }
+        .project-badge.collecting { background: rgba(16,185,129,0.15); color: var(--green); }
+        .news-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--gray-200); padding-bottom: 0.75rem; }
+        .news-tab { padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.875rem; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--gray-500); }
+        .news-tab.active { background: var(--primary); color: white; }
+        .news-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .news-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); cursor: pointer; transition: all 0.2s; }
+        .news-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .news-image { height: 140px; background: var(--gray-200); }
+        .news-image img { width: 100%; height: 100%; object-fit: cover; }
+        .news-content { padding: 1rem; }
+        .news-category { font-size: 0.7rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .news-title { font-size: 0.9rem; font-weight: 600; color: var(--gray-800); line-height: 1.4; margin-bottom: 0.5rem; }
+        .news-meta { font-size: 0.75rem; color: var(--gray-400); }
+        .indicators-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .indicator-card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .indicator-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.25rem; }
+        .indicator-title { font-size: 0.9rem; font-weight: 700; color: var(--gray-700); }
+        .indicator-badge { padding: 0.25rem 0.625rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; }
+        .indicator-badge.greed { background: rgba(16,185,129,0.15); color: var(--green); }
+        .gauge-container { text-align: center; }
+        .gauge { position: relative; width: 180px; height: 90px; margin: 0 auto 1rem; overflow: hidden; }
+        .gauge-bg { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: conic-gradient(var(--red), var(--accent-orange) 60deg, var(--accent) 90deg, var(--green) 150deg, #22c55e 180deg); clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%); }
+        .gauge-inner { position: absolute; width: 140px; height: 140px; background: white; border-radius: 50%; top: 20px; left: 20px; }
+        .gauge-value { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); font-size: 2rem; font-weight: 800; color: var(--gray-900); }
+        .gauge-label { font-size: 0.9rem; font-weight: 600; color: var(--green); }
+        .dominance-bars { display: flex; flex-direction: column; gap: 1rem; }
+        .dominance-item { display: flex; align-items: center; gap: 1rem; }
+        .dominance-label { width: 50px; font-size: 0.85rem; font-weight: 600; color: var(--gray-700); }
+        .dominance-bar-wrap { flex: 1; height: 24px; background: var(--gray-100); border-radius: 6px; overflow: hidden; }
+        .dominance-bar { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 0.5rem; font-size: 0.75rem; font-weight: 700; color: white; }
+        .dominance-bar.btc { background: linear-gradient(90deg, #f7931a, #ffb84d); }
+        .dominance-bar.eth { background: linear-gradient(90deg, #627eea, #8b9cef); }
+        .dominance-bar.other { background: linear-gradient(90deg, var(--gray-400), var(--gray-500)); }
+        .pick-card { display: flex; gap: 1rem; padding: 1rem; background: var(--gray-50); border-radius: 12px; margin-top: 1rem; }
+        .pick-icon { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; background: linear-gradient(135deg, var(--accent), var(--accent-orange)); }
+        .pick-label { font-size: 0.7rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; margin-bottom: 0.25rem; }
+        .pick-name { font-size: 1rem; font-weight: 700; color: var(--gray-800); }
+        .pick-desc { font-size: 0.8rem; color: var(--gray-500); }
+        .converter-box { background: var(--gray-50); border-radius: 12px; padding: 1rem; }
+        .converter-row { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .converter-input { flex: 1; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--gray-200); background: white; font-size: 1rem; font-weight: 600; }
+        .converter-select { width: 80px; padding: 0.75rem; border-radius: 8px; border: 1px solid var(--gray-200); background: white; font-weight: 600; }
+        .converter-result { text-align: center; padding: 1rem; background: white; border: 1px solid var(--gray-200); border-radius: 8px; }
+        .converter-result-value { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+        .converter-result-label { font-size: 0.75rem; color: var(--gray-500); }
+        .calendar-card { background: white; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+        .calendar-header { padding: 1.25rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--gray-100); }
+        .calendar-tabs { display: flex; gap: 0.5rem; }
+        .calendar-tab { padding: 0.375rem 1rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; background: transparent; color: var(--gray-500); }
+        .calendar-tab.active { background: var(--gray-100); color: var(--gray-800); }
+        .calendar-list { padding: 1rem; }
+        .calendar-item { display: flex; align-items: center; gap: 1rem; padding: 1rem; border-radius: 10px; margin-bottom: 0.5rem; transition: all 0.2s; }
+        .calendar-item:hover { background: var(--gray-50); }
+        .calendar-time { width: 60px; text-align: center; }
+        .calendar-hour { font-size: 0.9rem; font-weight: 700; color: var(--gray-800); }
+        .calendar-date { font-size: 0.7rem; color: var(--gray-400); }
+        .calendar-importance { display: flex; gap: 2px; }
+        .calendar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray-200); }
+        .calendar-dot.filled { background: var(--accent); }
+        .calendar-dot.high { background: var(--red); }
+        .calendar-info { flex: 1; }
+        .calendar-event { font-size: 0.9rem; font-weight: 600; color: var(--gray-800); }
+        .calendar-country { font-size: 0.75rem; color: var(--gray-500); }
+        .calendar-values { display: flex; gap: 1.5rem; text-align: center; }
+        .calendar-value-item { min-width: 60px; }
+        .calendar-value-label { font-size: 0.65rem; color: var(--gray-400); text-transform: uppercase; }
+        .calendar-value-num { font-size: 0.85rem; font-weight: 700; color: var(--gray-700); }
+        .heatmap-card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .heatmap-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.5rem; margin-top: 1rem; }
+        .heatmap-item { padding: 1rem 0.5rem; border-radius: 8px; text-align: center; cursor: pointer; transition: all 0.2s; }
+        .heatmap-item:hover { transform: scale(1.05); }
+        .heatmap-item.strong-up { background: #059669; color: white; }
+        .heatmap-item.up { background: #34d399; color: white; }
+        .heatmap-item.slight-up { background: #a7f3d0; color: var(--gray-800); }
+        .heatmap-item.neutral { background: var(--gray-100); color: var(--gray-600); }
+        .heatmap-item.slight-down { background: #fecaca; color: var(--gray-800); }
+        .heatmap-item.down { background: #f87171; color: white; }
+        .heatmap-item.strong-down { background: #dc2626; color: white; }
+        .heatmap-name { font-size: 0.7rem; font-weight: 600; margin-bottom: 0.25rem; }
+        .heatmap-change { font-size: 0.85rem; font-weight: 700; }
+        .analysis-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+        .analysis-card { background: white; border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; gap: 1rem; cursor: pointer; transition: all 0.2s; margin-bottom: 1rem; }
+        .analysis-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .analysis-avatar { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0; }
+        .analysis-content { flex: 1; }
+        .analysis-author { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.375rem; }
+        .analysis-author-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); }
+        .analysis-author-badge { font-size: 0.65rem; padding: 0.125rem 0.375rem; background: rgba(59,130,246,0.1); color: var(--primary); border-radius: 4px; font-weight: 600; }
+        .analysis-title { font-size: 0.95rem; font-weight: 600; color: var(--gray-800); margin-bottom: 0.375rem; line-height: 1.4; }
+        .analysis-excerpt { font-size: 0.8rem; color: var(--gray-500); line-height: 1.5; }
+        .analysis-meta { display: flex; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: 0.75rem; color: var(--gray-400); }
+        .analysis-sidebar { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .sidebar-title { font-size: 0.8rem; font-weight: 700; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem; }
+        .expert-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-100); }
+        .expert-item:last-child { border-bottom: none; }
+        .expert-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; }
+        .expert-info { flex: 1; }
+        .expert-name { font-size: 0.85rem; font-weight: 600; color: var(--gray-800); }
+        .expert-title { font-size: 0.7rem; color: var(--gray-500); }
+        .expert-follow { padding: 0.375rem 0.75rem; border-radius: 6px; font-size: 0.75rem; font-weight: 600; border: 1.5px solid var(--primary); color: var(--primary); background: transparent; cursor: pointer; }
+        .community-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
+        .post-card { background: white; border-radius: 12px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 1rem; }
+        .post-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .post-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; }
+        .post-name { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); }
+        .post-meta { font-size: 0.75rem; color: var(--gray-400); }
+        .post-content { font-size: 0.9rem; color: var(--gray-700); line-height: 1.6; margin-bottom: 0.75rem; }
+        .ticker-tag { color: var(--primary); font-weight: 600; }
+        .post-actions { display: flex; gap: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--gray-100); }
+        .post-action { font-size: 0.8rem; color: var(--gray-500); background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 0.375rem; }
+        .trends-card { background: white; border-radius: 16px; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .trend-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 0; border-bottom: 1px solid var(--gray-100); cursor: pointer; }
+        .trend-item:last-child { border-bottom: none; }
+        .trend-rank { width: 24px; height: 24px; background: var(--gray-100); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--gray-600); }
+        .trend-info { flex: 1; }
+        .trend-name { font-size: 0.875rem; font-weight: 600; color: var(--gray-800); }
+        .trend-count { font-size: 0.7rem; color: var(--gray-400); }
+        .trend-change { font-size: 0.8rem; font-weight: 600; }
+        .trend-change.up { color: var(--green); }
+        .footer { background: var(--dark); color: white; padding: 3rem 1.5rem 1.5rem; margin-top: 2rem; }
+        .footer-inner { max-width: 1400px; margin: 0 auto; }
+        .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; margin-bottom: 2rem; }
+        .footer-logo { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .footer-desc { color: var(--gray-400); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1rem; }
+        .footer-social { display: flex; gap: 0.75rem; }
+        .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.1); border: none; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .footer-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.625rem; }
+        .footer-links a { color: var(--gray-400); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 0.8rem; color: var(--gray-500); }
+        @media (max-width: 1024px) { .manset-grid, .projects-grid, .analysis-grid, .community-grid { grid-template-columns: 1fr; } .manset-main { height: 300px; } .market-grid { grid-template-columns: repeat(3, 1fr); } .summary-grid, .news-grid { grid-template-columns: repeat(2, 1fr); } .indicators-grid { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .nav { display: none; } .hero-compact-inner { flex-direction: column; text-align: center; gap: 1.5rem; } .hero-right { flex-wrap: wrap; justify-content: center; } .market-grid, .summary-grid, .news-grid { grid-template-columns: 1fr; } .heatmap-grid { grid-template-columns: repeat(3, 1fr); } .footer-grid { grid-template-columns: 1fr; text-align: center; } .footer-social { justify-content: center; } }
+    </style>
+</head>
+<body>
+    <div class="ticker"><div class="ticker-wrap">
+        <div class="ticker-item"><span class="ticker-name">BIST 100</span><span class="ticker-value">9,847.32</span><span class="ticker-change up">+1.24%</span></div>
+        <div class="ticker-item"><span class="ticker-name">USD/TRY</span><span class="ticker-value">34.8542</span><span class="ticker-change up">+0.18%</span></div>
+        <div class="ticker-item"><span class="ticker-name">EUR/TRY</span><span class="ticker-value">36.7823</span><span class="ticker-change down">-0.05%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Altın/ONS</span><span class="ticker-value">$2,648</span><span class="ticker-change up">+0.45%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Gram Altın</span><span class="ticker-value">₺2,987</span><span class="ticker-change up">+0.62%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Bitcoin</span><span class="ticker-value">$101,245</span><span class="ticker-change up">+2.34%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Ethereum</span><span class="ticker-value">$3,892</span><span class="ticker-change up">+1.87%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Brent</span><span class="ticker-value">$74.32</span><span class="ticker-change down">-0.54%</span></div>
+        <div class="ticker-item"><span class="ticker-name">BIST 100</span><span class="ticker-value">9,847.32</span><span class="ticker-change up">+1.24%</span></div>
+        <div class="ticker-item"><span class="ticker-name">USD/TRY</span><span class="ticker-value">34.8542</span><span class="ticker-change up">+0.18%</span></div>
+        <div class="ticker-item"><span class="ticker-name">EUR/TRY</span><span class="ticker-value">36.7823</span><span class="ticker-change down">-0.05%</span></div>
+        <div class="ticker-item"><span class="ticker-name">Bitcoin</span><span class="ticker-value">$101,245</span><span class="ticker-change up">+2.34%</span></div>
+    </div></div>
+    <header class="header"><div class="header-inner">
+        <a href="#" class="logo"><span class="logo-eko">Ekonomikocu</span><span class="logo-net">.net</span></a>
+        <nav class="nav"><a href="#" class="nav-link active">Ana Sayfa</a><a href="#" class="nav-link">Piyasalar</a><a href="#" class="nav-link">Haberler</a><a href="#" class="nav-link">Kripto</a><a href="#" class="nav-link">Sosyal</a><a href="#" class="nav-link">Canlı TV</a><a href="#" class="nav-link">Araçlar</a></nav>
+        <div class="header-right"><div class="search-box">🔍 <span>Ara...</span></div><button class="btn btn-outline">Giriş</button><button class="btn btn-primary">Üye Ol</button></div>
+    </div></header>
+    <section class="hero-compact"><div class="hero-compact-inner">
+        <div class="hero-left"><h1 class="hero-title">Finans Dünyasının <span>Nabzı</span> Burada</h1><p class="hero-subtitle">Piyasaları takip edin, fikirleri paylaşın, toplulukla büyüyün</p></div>
+        <div class="hero-right"><div class="hero-stat-box"><div class="hero-stat-value">47K+</div><div class="hero-stat-label">Aktif Üye</div></div><div class="hero-stat-box"><div class="hero-stat-value">1.2M+</div><div class="hero-stat-label">Paylaşım</div></div><div class="hero-stat-box"><div class="hero-stat-value">2,847</div><div class="hero-stat-label">Çevrimiçi</div></div></div>
+    </div></section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title">🔥 Son Dakika</h2><a href="#" class="section-link">Tüm Haberler →</a></div>
+        <div class="manset-grid">
+            <div class="manset-main"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=500&fit=crop" alt="Main News"><div class="manset-main-overlay"><span class="manset-badge kripto">Kripto</span><h3 class="manset-main-title">Bitcoin 100.000 Dolar Rekorunu Kırdı: Kurumsal Yatırımcılar Alıma Devam</h3><div class="manset-meta">📅 12 Aralık 2025 • ⏱️ 5 dk önce</div></div></div>
+            <div class="manset-side">
+                <div class="manset-side-row"><div class="manset-card"><img src="https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=400&h=200&fit=crop" alt=""><div class="manset-card-overlay"><span class="manset-badge borsa">Borsa</span><h4 class="manset-card-title">BIST 100 Tarihi Zirvesini Test Ediyor</h4></div></div><div class="manset-card"><img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=400&h=200&fit=crop" alt=""><div class="manset-card-overlay"><span class="manset-badge ekonomi">Ekonomi</span><h4 class="manset-card-title">TCMB Faiz Kararı: %45'e İndirim</h4></div></div></div>
+                <div class="manset-side-row"><div class="manset-card"><img src="https://images.unsplash.com/photo-1624996379697-f01d168b1a52?w=400&h=200&fit=crop" alt=""><div class="manset-card-overlay"><span class="manset-badge doviz">Döviz</span><h4 class="manset-card-title">Dolar/TL 35 Seviyesini Zorluyor</h4></div></div><div class="manset-card"><img src="https://images.unsplash.com/photo-1610375461246-83df859d849d?w=400&h=200&fit=crop" alt=""><div class="manset-card-overlay"><span class="manset-badge">Emtia</span><h4 class="manset-card-title">Altın Ons $2,700'ü Hedefliyor</h4></div></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="section" style="padding-top: 0;">
+        <div class="market-grid">
+            <div class="market-card"><div class="market-card-header"><div class="market-icon bist">₺</div><div><div class="market-name">Borsa İstanbul</div><div class="market-symbol">BIST 100</div></div></div><div class="market-price">9,847.32</div><div class="market-change up">▲ +121.45 (+1.24%)</div><svg class="market-sparkline" viewBox="0 0 100 30"><path d="M0,25 L20,22 L40,18 L60,12 L80,8 L100,5" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+            <div class="market-card"><div class="market-card-header"><div class="market-icon usd">$</div><div><div class="market-name">Amerikan Doları</div><div class="market-symbol">USD/TRY</div></div></div><div class="market-price">34.8542</div><div class="market-change up">▲ +0.0624 (+0.18%)</div><svg class="market-sparkline" viewBox="0 0 100 30"><path d="M0,20 L20,18 L40,17 L60,15 L80,12 L100,10" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+            <div class="market-card"><div class="market-card-header"><div class="market-icon eur">€</div><div><div class="market-name">Euro</div><div class="market-symbol">EUR/TRY</div></div></div><div class="market-price">36.7823</div><div class="market-change down">▼ -0.0184 (-0.05%)</div><svg class="market-sparkline" viewBox="0 0 100 30"><path d="M0,10 L20,12 L40,15 L60,14 L80,16 L100,18" fill="none" stroke="#ef4444" stroke-width="2"/></svg></div>
+            <div class="market-card"><div class="market-card-header"><div class="market-icon gold">Au</div><div><div class="market-name">Gram Altın</div><div class="market-symbol">XAU/TRY</div></div></div><div class="market-price">₺2,987</div><div class="market-change up">▲ +18.42 (+0.62%)</div><svg class="market-sparkline" viewBox="0 0 100 30"><path d="M0,22 L20,18 L40,16 L60,10 L80,8 L100,6" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+            <div class="market-card"><div class="market-card-header"><div class="market-icon btc">₿</div><div><div class="market-name">Bitcoin</div><div class="market-symbol">BTC/USDT</div></div></div><div class="market-price">$101,245</div><div class="market-change up">▲ +2,312 (+2.34%)</div><svg class="market-sparkline" viewBox="0 0 100 30"><path d="M0,28 L20,24 L40,20 L60,15 L80,10 L100,4" fill="none" stroke="#10b981" stroke-width="2"/></svg></div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title">📊 Günün Özeti</h2></div>
+        <div class="summary-grid">
+            <div class="summary-card"><div class="summary-header"><div class="summary-title">🚀 En Çok Kazananlar</div></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">1</span><span class="summary-item-name">MIATK</span></div><span class="summary-item-change up">+9.87%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">2</span><span class="summary-item-name">KONTR</span></div><span class="summary-item-change up">+8.45%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">3</span><span class="summary-item-name">THYAO</span></div><span class="summary-item-change up">+6.23%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">4</span><span class="summary-item-name">SISE</span></div><span class="summary-item-change up">+5.12%</span></div></div>
+            <div class="summary-card"><div class="summary-header"><div class="summary-title">📉 En Çok Kaybedenler</div></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">1</span><span class="summary-item-name">EREGL</span></div><span class="summary-item-change down">-4.56%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">2</span><span class="summary-item-name">PETKM</span></div><span class="summary-item-change down">-3.89%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">3</span><span class="summary-item-name">TUPRS</span></div><span class="summary-item-change down">-2.78%</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">4</span><span class="summary-item-name">ASELS</span></div><span class="summary-item-change down">-2.34%</span></div></div>
+            <div class="summary-card"><div class="summary-header"><div class="summary-title">📈 En Yüksek Hacim</div></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">1</span><span class="summary-item-name">GARAN</span></div><span class="summary-item-change up">₺2.4B</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">2</span><span class="summary-item-name">AKBNK</span></div><span class="summary-item-change up">₺1.8B</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">3</span><span class="summary-item-name">THYAO</span></div><span class="summary-item-change up">₺1.2B</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">4</span><span class="summary-item-name">YKBNK</span></div><span class="summary-item-change up">₺987M</span></div></div>
+            <div class="summary-card"><div class="summary-header"><div class="summary-title">🆕 Yeni Listelemeler</div></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">•</span><span class="summary-item-name">TEKNO A.Ş.</span></div><span class="summary-item-change up">Bugün</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">•</span><span class="summary-item-name">YESIL Enerji</span></div><span class="summary-item-change">16 Ara</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">•</span><span class="summary-item-name">FINTEK</span></div><span class="summary-item-change">20 Ara</span></div><div class="summary-item"><div class="summary-item-left"><span class="summary-item-rank">•</span><span class="summary-item-name">SAGLIK A.Ş.</span></div><span class="summary-item-change">23 Ara</span></div></div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title">🚀 Yeni Projeler & Halka Arzlar</h2></div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-card-header crypto"><div class="project-card-title">🪙 Yeni Coin Projeleri</div><div class="project-tabs"><button class="project-tab active">IDO/ICO</button><button class="project-tab">Airdrop</button><button class="project-tab">Launchpad</button></div></div>
+                <div class="project-list">
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">AI</div><div class="project-info"><div class="project-name">AIChain Protocol</div><div class="project-desc">AI destekli DeFi • Binance Launchpad</div></div><div class="project-status"><div class="project-date">15 Aralık</div><span class="project-badge soon">Yakında</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #f59e0b, #f97316);">TR</div><div class="project-info"><div class="project-name">TurkishDeFi</div><div class="project-desc">Türkiye odaklı DeFi • Gate.io</div></div><div class="project-status"><div class="project-date">Bugün 18:00</div><span class="project-badge live">Canlı</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #3b82f6, #6366f1);">GM</div><div class="project-info"><div class="project-name">GameFi World</div><div class="project-desc">Play-to-Earn • KuCoin</div></div><div class="project-status"><div class="project-date">18 Aralık</div><span class="project-badge upcoming">Gelecek</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #10b981, #14b8a6);">EC</div><div class="project-info"><div class="project-name">EcoChain</div><div class="project-desc">Karbon kredisi tokenizasyonu • OKX</div></div><div class="project-status"><div class="project-date">22 Aralık</div><span class="project-badge upcoming">Gelecek</span></div></div>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-card-header ipo"><div class="project-card-title">📈 Halka Arzlar</div><div class="project-tabs"><button class="project-tab active">Yaklaşan</button><button class="project-tab">Talep</button><button class="project-tab">Sonuçlanan</button></div></div>
+                <div class="project-list">
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #ef4444, #dc2626);">TK</div><div class="project-info"><div class="project-name">TEKNO A.Ş.</div><div class="project-desc">Teknoloji • Fiyat: ₺42-48</div></div><div class="project-status"><div class="project-date">Son Gün!</div><span class="project-badge collecting">Talep Toplama</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #22c55e, #16a34a);">YE</div><div class="project-info"><div class="project-name">YESIL Enerji</div><div class="project-desc">Yenilenebilir Enerji • Fiyat: ₺28</div></div><div class="project-status"><div class="project-date">16-18 Aralık</div><span class="project-badge upcoming">Talep Başlıyor</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">FT</div><div class="project-info"><div class="project-name">FINTEK Yazılım</div><div class="project-desc">Fintech • Fiyat: ₺85-95</div></div><div class="project-status"><div class="project-date">20 Aralık</div><span class="project-badge upcoming">Gelecek</span></div></div>
+                    <div class="project-item"><div class="project-logo" style="background: linear-gradient(135deg, #8b5cf6, #6366f1);">SG</div><div class="project-info"><div class="project-name">SAGLIK Holding</div><div class="project-desc">Sağlık Sektörü • Fiyat: ₺120</div></div><div class="project-status"><div class="project-date">23 Aralık</div><span class="project-badge upcoming">Gelecek</span></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+ & Greed Index</div><span class="indicator-badge greed">AÇGÖZLÜLÜK</span></div>
+                <div class="gauge-container"><div class="gauge"><div class="gauge-bg"></div><div class="gauge-inner"></div><div class="gauge-value">72</div></div><div class="gauge-label">Açgözlülük</div></div>
+                <p style="font-size: 0.8rem; color: var(--gray-500); text-align: center;">Piyasada alım baskısı yüksek!</p>
+            </div>
+            <div class="indicator-card"><div class="indicator-header"><div class="indicator-title">🥧 Kripto Dominans</div></div>
+                <div class="dominance-bars"><div class="dominance-item"><span class="dominance-label">BTC</span><div class="dominance-bar-wrap"><div class="dominance-bar btc" style="width: 54%;">54%</div></div></div><div class="dominance-item"><span class="dominance-label">ETH</span><div class="dominance-bar-wrap"><div class="dominance-bar eth" style="width: 18%;">18%</div></div></div><div class="dominance-item"><span class="dominance-label">Diğer</span><div class="dominance-bar-wrap"><div class="dominance-bar other" style="width: 28%;">28%</div></div></div></div>
+                <div class="pick-card"><div class="pick-icon">🏆</div><div><div class="pick-label">Haftanın Coin'i</div><div class="pick-name">Solana (SOL)</div><div class="pick-desc">+24.5% bu hafta</div></div></div>
+            </div>
+            <div class="indicator-card"><div class="indicator-header"><div class="indicator-title">💱 Döviz Çevirici</div></div>
+                <div class="converter-box"><div class="converter-row"><input type="number" class="converter-input" value="1000"><select class="converter-select"><option>USD</option><option>EUR</option></select></div><div style="text-align:center;padding:0.5rem;color:var(--gray-400);">⇅</div><div class="converter-result"><div class="converter-result-value">₺34,854</div><div class="converter-result-label">Türk Lirası</div></div></div>
+                <div class="pick-card"><div class="pick-icon" style="background:linear-gradient(135deg,var(--primary),var(--secondary));">📈</div><div><div class="pick-label">Haftanın Hissesi</div><div class="pick-name">THYAO</div><div class="pick-desc">Editör Seçimi</div></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="calendar-card">
+            <div class="calendar-header"><h2 class="section-title">📅 Ekonomi Takvimi</h2><div class="calendar-tabs"><button class="calendar-tab active">Bugün</button><button class="calendar-tab">Bu Hafta</button></div></div>
+            <div class="calendar-list">
+                <div class="calendar-item"><div class="calendar-time"><div class="calendar-hour">10:00</div><div class="calendar-date">12 Ara</div></div><div class="calendar-importance"><span class="calendar-dot filled"></span><span class="calendar-dot filled"></span><span class="calendar-dot high"></span></div><div class="calendar-info"><div class="calendar-event">TCMB Faiz Kararı</div><div class="calendar-country">🇹🇷 Türkiye</div></div><div class="calendar-values"><div class="calendar-value-item"><div class="calendar-value-label">Önceki</div><div class="calendar-value-num">50%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Beklenen</div><div class="calendar-value-num">45%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Gerçekleşen</div><div class="calendar-value-num" style="color:var(--green);">45%</div></div></div></div>
+                <div class="calendar-item"><div class="calendar-time"><div class="calendar-hour">16:30</div><div class="calendar-date">12 Ara</div></div><div class="calendar-importance"><span class="calendar-dot filled"></span><span class="calendar-dot filled"></span><span class="calendar-dot high"></span></div><div class="calendar-info"><div class="calendar-event">ECB Faiz Kararı</div><div class="calendar-country">🇪🇺 Euro Bölgesi</div></div><div class="calendar-values"><div class="calendar-value-item"><div class="calendar-value-label">Önceki</div><div class="calendar-value-num">3.40%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Beklenen</div><div class="calendar-value-num">3.15%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Gerçekleşen</div><div class="calendar-value-num">-</div></div></div></div>
+                <div class="calendar-item"><div class="calendar-time"><div class="calendar-hour">21:30</div><div class="calendar-date">12 Ara</div></div><div class="calendar-importance"><span class="calendar-dot filled"></span><span class="calendar-dot filled"></span><span class="calendar-dot high"></span></div><div class="calendar-info"><div class="calendar-event">ABD TÜFE (Yıllık)</div><div class="calendar-country">🇺🇸 ABD</div></div><div class="calendar-values"><div class="calendar-value-item"><div class="calendar-value-label">Önceki</div><div class="calendar-value-num">2.6%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Beklenen</div><div class="calendar-value-num">2.7%</div></div><div class="calendar-value-item"><div class="calendar-value-label">Gerçekleşen</div><div class="calendar-value-num">-</div></div></div></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="heatmap-card">
+            <div class="section-header"><h2 class="section-title">🗺️ BIST Sektör Isı Haritası</h2><a href="#" class="section-link">Detaylı →</a></div>
+            <div class="heatmap-grid">
+                <div class="heatmap-item strong-up"><div class="heatmap-name">Bankacılık</div><div class="heatmap-change">+2.84%</div></div>
+                <div class="heatmap-item up"><div class="heatmap-name">Holding</div><div class="heatmap-change">+1.92%</div></div>
+                <div class="heatmap-item up"><div class="heatmap-name">Havacılık</div><div class="heatmap-change">+1.56%</div></div>
+                <div class="heatmap-item slight-up"><div class="heatmap-name">Teknoloji</div><div class="heatmap-change">+0.87%</div></div>
+                <div class="heatmap-item slight-up"><div class="heatmap-name">Perakende</div><div class="heatmap-change">+0.54%</div></div>
+                <div class="heatmap-item neutral"><div class="heatmap-name">Sigorta</div><div class="heatmap-change">+0.12%</div></div>
+                <div class="heatmap-item neutral"><div class="heatmap-name">Telekom</div><div class="heatmap-change">-0.08%</div></div>
+                <div class="heatmap-item slight-down"><div class="heatmap-name">İnşaat</div><div class="heatmap-change">-0.45%</div></div>
+                <div class="heatmap-item slight-down"><div class="heatmap-name">Otomotiv</div><div class="heatmap-change">-0.67%</div></div>
+                <div class="heatmap-item down"><div class="heatmap-name">Enerji</div><div class="heatmap-change">-1.23%</div></div>
+                <div class="heatmap-item down"><div class="heatmap-name">Demir-Çelik</div><div class="heatmap-change">-1.89%</div></div>
+                <div class="heatmap-item strong-down"><div class="heatmap-name">Petrokimya</div><div class="heatmap-change">-2.45%</div></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title">🔮 Analizler & Görüşler</h2><a href="#" class="section-link">Tüm Analizler →</a></div>
+        <div class="analysis-grid">
+            <div class="analysis-main">
+                <div class="analysis-card"><div class="analysis-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">MA</div><div class="analysis-content"><div class="analysis-author"><span class="analysis-author-name">Mehmet Aşçıoğlu</span><span class="analysis-author-badge">Uzman Analist</span></div><h3 class="analysis-title">BIST 100 Teknik Analiz: 10.000 Hedefi ve Kritik Destek Seviyeleri</h3><p class="analysis-excerpt">Endeks, güçlü bankacılık rallisi ile tarihi zirvelerini test etmeye devam ediyor...</p><div class="analysis-meta"><span>📊 Teknik</span><span>⏱️ 15 dk önce</span><span>👁️ 2.4K</span></div></div></div>
+                <div class="analysis-card"><div class="analysis-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);">AY</div><div class="analysis-content"><div class="analysis-author"><span class="analysis-author-name">Ayşe Yılmaz</span><span class="analysis-author-badge">Kripto Uzmanı</span></div><h3 class="analysis-title">Bitcoin 100K Sonrası: Altcoin Season Başlıyor mu?</h3><p class="analysis-excerpt">BTC dominansında düşüş sinyalleri, altcoin sezonunun kapıda olduğunu gösteriyor...</p><div class="analysis-meta"><span>🪙 Kripto</span><span>⏱️ 1 saat</span><span>👁️ 1.8K</span></div></div></div>
+                <div class="analysis-card"><div class="analysis-avatar" style="background:linear-gradient(135deg,#10b981,#059669);">CK</div><div class="analysis-content"><div class="analysis-author"><span class="analysis-author-name">Cem Karaca</span><span class="analysis-author-badge">Ekonomist</span></div><h3 class="analysis-title">TCMB Faiz İndirimi: Piyasalar İçin Ne Anlama Geliyor?</h3><p class="analysis-excerpt">500 baz puanlık indirim beklentilerin üzerinde. Carry trade etkileri...</p><div class="analysis-meta"><span>📈 Makro</span><span>⏱️ 2 saat</span><span>👁️ 3.1K</span></div></div></div>
+            </div>
+            <div class="analysis-sidebar">
+                <div class="sidebar-title">👑 Öne Çıkan Uzmanlar</div>
+                <div class="expert-item"><div class="expert-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);">SK</div><div class="expert-info"><div class="expert-name">Selim Kozlu</div><div class="expert-title">Portföy Yöneticisi</div></div><button class="expert-follow">Takip Et</button></div>
+                <div class="expert-item"><div class="expert-avatar" style="background:linear-gradient(135deg,#ec4899,#be185d);">ZD</div><div class="expert-info"><div class="expert-name">Zeynep Demir</div><div class="expert-title">Kripto Trader</div></div><button class="expert-follow">Takip Et</button></div>
+                <div class="expert-item"><div class="expert-avatar" style="background:linear-gradient(135deg,#14b8a6,#0d9488);">BT</div><div class="expert-info"><div class="expert-name">Burak Tuncer</div><div class="expert-title">Teknik Analist</div></div><button class="expert-follow">Takip Et</button></div>
+                <div class="expert-item"><div class="expert-avatar" style="background:linear-gradient(135deg,#6366f1,#4f46e5);">EA</div><div class="expert-info"><div class="expert-name">Elif Aksoy</div><div class="expert-title">Makro Stratejist</div></div><button class="expert-follow">Takip Et</button></div>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <div class="section-header"><h2 class="section-title">💬 Topluluktan</h2><a href="#" class="section-link">Tüm Paylaşımlar →</a></div>
+        <div class="community-grid">
+            <div class="community-posts">
+                <div class="post-card"><div class="post-header"><div class="post-avatar" style="background:linear-gradient(135deg,#3b82f6,#6366f1);">AK</div><div><div class="post-name">Ahmet Kaya <span style="color:var(--primary);">✓</span></div><div class="post-meta">@ahmetkaya • 15 dk önce</div></div></div><div class="post-content"><span class="ticker-tag">$THYAO</span> kritik direnç kırıldı! 🚀 350 TL hedefine yol açık. Hacim güçlü. <span class="ticker-tag">#BIST100</span></div><div class="post-actions"><button class="post-action">❤️ 234</button><button class="post-action">💬 45</button><button class="post-action">🔄 28</button><button class="post-action">🔖</button></div></div>
+                <div class="post-card"><div class="post-header"><div class="post-avatar" style="background:linear-gradient(135deg,#f59e0b,#f97316);">SE</div><div><div class="post-name">Selin Erdem</div><div class="post-meta">@selinerdem • 32 dk önce</div></div></div><div class="post-content"><span class="ticker-tag">$BTC</span> 100K üzerinde konsolide. Asıl hareket altcoinlerde olacak. <span class="ticker-tag">$SOL</span> ve <span class="ticker-tag">$AVAX</span> dikkat! 📈</div><div class="post-actions"><button class="post-action">❤️ 189</button><button class="post-action">💬 67</button><button class="post-action">🔄 41</button><button class="post-action">🔖</button></div></div>
+                <div class="post-card"><div class="post-header"><div class="post-avatar" style="background:linear-gradient(135deg,#10b981,#14b8a6);">MO</div><div><div class="post-name">Murat Özkan <span style="color:var(--accent);">👑</span></div><div class="post-meta">@muratozkan • 1 saat önce</div></div></div><div class="post-content">TCMB 500 baz puan indirdi. Cesur hamle! Carry trade için TL cazip ama riskler arttı. 35-36 kritik. <span class="ticker-tag">#TCMB</span></div><div class="post-actions"><button class="post-action">❤️ 412</button><button class="post-action">💬 89</button><button class="post-action">🔄 156</button><button class="post-action">🔖</button></div></div>
+            </div>
+            <div class="trends-card">
+                <div class="sidebar-title">🔥 Trend Konular</div>
+                <div class="trend-item"><div class="trend-rank">1</div><div class="trend-info"><div class="trend-name">#Bitcoin100K</div><div class="trend-count">12.4K paylaşım</div></div><span class="trend-change up">🔥</span></div>
+                <div class="trend-item"><div class="trend-rank">2</div><div class="trend-info"><div class="trend-name">$THYAO</div><div class="trend-count">8.7K paylaşım</div></div><span class="trend-change up">+6.23%</span></div>
+                <div class="trend-item"><div class="trend-rank">3</div><div class="trend-info"><div class="trend-name">#TCMBFaiz</div><div class="trend-count">6.2K paylaşım</div></div><span class="trend-change">📊</span></div>
+                <div class="trend-item"><div class="trend-rank">4</div><div class="trend-info"><div class="trend-name">$GARAN</div><div class="trend-count">4.8K paylaşım</div></div><span class="trend-change up">+2.84%</span></div>
+                <div class="trend-item"><div class="trend-rank">5</div><div class="trend-info"><div class="trend-name">#AltcoinSeason</div><div class="trend-count">3.5K paylaşım</div></div><span class="trend-change up">🚀</span></div>
+                <div class="trend-item"><div class="trend-rank">6</div><div class="trend-info"><div class="trend-name">$SOL</div><div class="trend-count">2.9K paylaşım</div></div><span class="trend-change up">+8.45%</span></div>
+                <div class="trend-item"><div class="trend-rank">7</div><div class="trend-info"><div class="trend-name">#HalkaArz</div><div class="trend-count">2.1K paylaşım</div></div><span class="trend-change">📈</span></div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer"><div class="footer-inner">
+        <div class="footer-grid">
+            <div><div class="footer-logo"><span style="color:var(--primary);">Ekonomikocu</span><span style="color:var(--accent);">.net</span></div><p class="footer-desc">Türkiye'nin en kapsamlı finans sosyal platformu. Piyasaları takip edin, analizleri okuyun, topluluğa katılın.</p><div class="footer-social"><button class="social-btn">𝕏</button><button class="social-btn">in</button><button class="social-btn">▶</button><button class="social-btn">📷</button></div></div>
+            <div><div class="footer-title">Platform</div><ul class="footer-links"><li><a href="#">Piyasalar</a></li><li><a href="#">Haberler</a></li><li><a href="#">Kripto</a></li><li><a href="#">Sosyal</a></li><li><a href="#">Canlı TV</a></li><li><a href="#">Araçlar</a></li></ul></div>
+            <div><div class="footer-title">Kaynaklar</div><ul class="footer-links"><li><a href="#">Eğitim Merkezi</a></li><li><a href="#">Ekonomi Takvimi</a></li><li><a href="#">Halka Arz Takvimi</a></li><li><a href="#">API</a></li><li><a href="#">Blog</a></li><li><a href="#">SSS</a></li></ul></div>
+            <div><div class="footer-title">Kurumsal</div><ul class="footer-links"><li><a href="#">Hakkımızda</a></li><li><a href="#">Kariyer</a></li><li><a href="#">İletişim</a></li><li><a href="#">Gizlilik</a></li><li><a href="#">Kullanım Koşulları</a></li><li><a href="#">KVKK</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 Ekonomikocu.net - Tüm hakları saklıdır. Yatırım tavsiyesi değildir.</p></div>
+    </div></footer>
+</body>
+</html>
